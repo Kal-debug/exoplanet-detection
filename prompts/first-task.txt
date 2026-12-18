@@ -1,0 +1,13 @@
+Task: <one sentence: what should exist or work when you're done>
+
+Done means:
+- The acceptance tests in tests/acceptance/<file> pass. I've reviewed them; don't change them.
+- bash scripts/check.sh passes.
+- You've used the verify skill to run the change for real, and you tell me what you saw.
+- The work is on its own branch with a pull request. Don't merge it.
+
+Context: <what I know that the code doesn't show: links, decisions, edge cases>
+
+Off limits: deploying, publishing, real keys or production data, and editing scripts/check.sh,
+tests/, .claude/ or .github/. If something blocks you, stop and tell me what it is
+instead of working around it.

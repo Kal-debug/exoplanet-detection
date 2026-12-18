@@ -1,0 +1,14 @@
+# Files that decide what passes, and risky paths. Changes here need the owner's eye.
+/scripts/check.sh   @Kal-debug
+/tests/acceptance/  @Kal-debug
+/tests/setup/       @Kal-debug
+/.claude/           @Kal-debug
+/.github/           @Kal-debug
+/CLAUDE.md          @Kal-debug
+/REVIEW.md          @Kal-debug
+/test.env           @Kal-debug
+# Risky paths for this project: dependencies, and anything that decides labels or train/test splits.
+/pyproject.toml     @Kal-debug
+# Add the label and split code here once it exists, e.g.:
+# /src/exoplanet/labels.py  @Kal-debug
+# /src/exoplanet/splits.py  @Kal-debug

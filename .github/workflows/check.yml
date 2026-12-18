@@ -1,0 +1,36 @@
+# Runs scripts/check.sh on every pull request and on main.
+# The job is named "check" so branch rules can require it by name.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        if: hashFiles('pyproject.toml', 'requirements.txt') != ''
+        with:
+          python-version: '3.12'
+      - run: bash scripts/check.sh
+
+  # Add checks here that are too slow for the stop hook (end-to-end tests, a full build matrix...).
+  # slow:
+  #   name: slow
+  #   runs-on: ubuntu-24.04
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - run: npm ci && npx playwright install --with-deps chromium && npm run e2e

@@ -1,0 +1,29 @@
+# Secrets: real keys never go in the repo. test.env (fake values) is tracked on purpose.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Dependencies and build output
+node_modules/
+.venv/
+__pycache__/
+dist/
+build/
+coverage/
+*.log
+
+# Local Claude Code settings (personal, may hold machine-specific rules)
+.claude/settings.local.json
+
+# Data and models: large, and re-made from code (see CLAUDE.md)
+data/
+models/
+*.fits
+*.fits.gz
+mastDownload/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
